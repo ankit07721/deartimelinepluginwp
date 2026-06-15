@@ -527,12 +527,10 @@ function dearti_shortcode( $atts ) {
 		echo '<div class="tsp-timeline">';
 		
 		$prev_year = null;
-		$i = 0;
+		$tsp_item_index = 0;
 
 		while ( $query->have_posts() ) {
 			$query->the_post();
-			$i++;
-			$zigzag_class = ( $i % 2 === 0 ) ? 'tsp-zigzag-even' : 'tsp-zigzag-odd';
 			
 			$title_meta = get_post_meta( get_the_ID(), '_dearti_title', true );
 			$title      = ! empty( $title_meta ) ? $title_meta : get_the_title();
@@ -573,7 +571,9 @@ function dearti_shortcode( $atts ) {
 				$prev_year = $year_label;
 			}
 			?>
+			<?php $zigzag_class = ( $tsp_item_index % 2 === 0 ) ? '' : 'tsp-zigzag-even'; ?>
 			<div class="tsp-item tsp-reveal <?php echo esc_attr( $anim_class ); ?> <?php echo esc_attr( $cat_slugs ); ?> <?php echo esc_attr( $zigzag_class ); ?>" data-category="<?php echo esc_attr( $cat_slugs ); ?>" data-year-group="<?php echo esc_attr( $year_label ); ?>" <?php echo $color_var ? 'style="' . esc_attr( $color_var ) . '"' : ''; ?>>
+			<?php $tsp_item_index++; ?>
 				
 				<?php if ( $layout === 'classic' ) : ?>
 					<!-- CLASSIC: Date Left, Spine, Card Right -->
@@ -616,12 +616,12 @@ function dearti_shortcode( $atts ) {
 					</div>
 
 				<?php else : ?>
-					<!-- FLAT LAYOUT: Image Left | Spine | Text Right -->
-					
+					<!-- FLAT LAYOUT: Image Card | Spine | Text Card -->
+
 					<!-- Col 1: Image -->
 					<div class="tsp-col-img">
 						<?php if ( has_post_thumbnail() ) : ?>
-							<div class="tsp-flat-image tsp-image">
+							<div class="tsp-card tsp-card-image">
 								<?php the_post_thumbnail( 'large', array( 'style' => $img_style ) ); ?>
 							</div>
 						<?php endif; ?>
@@ -629,32 +629,29 @@ function dearti_shortcode( $atts ) {
 
 					<!-- Col 2: Spine -->
 					<div class="tsp-col-spine">
-						<div class="tsp-line"></div>
 						<div class="tsp-dot"></div>
 					</div>
 
-					<!-- Col 3: Text Content -->
+					<!-- Col 3: Text Card -->
 					<div class="tsp-col-text">
-						<?php 
-						$full_stamp_flat = strtotime("$day_month $year_label");
-						$m_flat = $full_stamp_flat ? gmdate('M', $full_stamp_flat) : '';
-						$d_flat = $full_stamp_flat ? gmdate('d', $full_stamp_flat) : '';
-						?>
-						<div class="tsp-flat-date" data-month="<?php echo esc_attr($m_flat); ?>" data-day="<?php echo esc_attr($d_flat); ?>"></div>
-					
-						<h3 class="tsp-flat-title tsp-title"><?php echo esc_html( $title ); ?></h3>
-						
-						<div class="tsp-flat-desc tsp-text">
+						<div class="tsp-card tsp-card-text">
 							<?php 
-							if ( ! empty( $description_meta ) ) {
-								echo wp_kses_post( wp_unslash( $description_meta ) );
-							} else {
-								the_content(); 
-							}
+							$full_stamp_flat = strtotime("$day_month $year_label");
+							$m_flat = $full_stamp_flat ? gmdate('M', $full_stamp_flat) : '';
+							$d_flat = $full_stamp_flat ? gmdate('d', $full_stamp_flat) : '';
 							?>
+							<div class="tsp-flat-date" data-month="<?php echo esc_attr($m_flat); ?>" data-day="<?php echo esc_attr($d_flat); ?>"></div>
+							<h3 class="tsp-flat-title"><?php echo esc_html( $title ); ?></h3>
+							<div class="tsp-flat-desc">
+								<?php 
+								if ( ! empty( $description_meta ) ) {
+									echo wp_kses_post( wp_unslash( $description_meta ) );
+								} else {
+									the_content(); 
+								}
+								?>
+							</div>
 						</div>
-						
-					
 					</div>
 
 				<?php endif; ?>

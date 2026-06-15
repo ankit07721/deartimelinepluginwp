@@ -1,5 +1,30 @@
 /* Import Inter Font */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --tsp-primary: #4f46e5;
+    --tsp-primary-light: #6366f1;
+    --tsp-primary-dark: #4338ca;
+    --tsp-primary-bg: rgba(79, 70, 229, 0.08);
+    --tsp-text-dark: #0f172a;
+    --tsp-text: #1e293b;
+    --tsp-text-muted: #64748b;
+    --tsp-text-light: #94a3b8;
+    --tsp-bg: #ffffff;
+    --tsp-bg-alt: #f8fafc;
+    --tsp-border: #e2e8f0;
+    --tsp-line: #d1d5db;
+    --tsp-line-soft: #e5e7eb;
+    --tsp-shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --tsp-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+    --tsp-shadow-md: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+    --tsp-shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+    --tsp-radius: 12px;
+    --tsp-radius-sm: 8px;
+    --tsp-radius-pill: 100px;
+    --tsp-gap: 24px;
+    --tsp-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
 
 /* --- SCROLL REVEAL ANIMATIONS --- */
 .tsp-reveal {
@@ -40,11 +65,46 @@
 /* Main Container */
 .tsp-timeline-container {
     max-width: 1200px;
+    width: 100%;
     margin: 80px auto;
     padding: 0 40px;
     font-family: 'Inter', sans-serif;
     color: #1e293b;
-    /* Slate 800 */
+    box-sizing: border-box;
+}
+
+/* Theme immunity: prevent parent theme constraints from breaking the timeline */
+.tsp-timeline-container,
+.tsp-timeline-container *,
+.tsp-timeline-container *::before,
+.tsp-timeline-container *::after {
+    box-sizing: border-box;
+}
+
+.tsp-timeline-container .tsp-card h3,
+.tsp-timeline-container .tsp-card h3.tsp-title,
+.tsp-timeline-container .tsp-flat-title {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.tsp-timeline-container .tsp-text p,
+.tsp-timeline-container .tsp-flat-desc p,
+.tsp-timeline-container .tsp-card-body p {
+    margin-top: 0;
+    margin-bottom: 1em;
+}
+
+.tsp-timeline-container .tsp-text p:last-child,
+.tsp-timeline-container .tsp-flat-desc p:last-child,
+.tsp-timeline-container .tsp-card-body p:last-child {
+    margin-bottom: 0;
+}
+
+.tsp-timeline-container .tsp-image img,
+.tsp-timeline-container .tsp-flat-image img {
+    max-width: 100%;
+    height: auto;
 }
 
 /* --- YEAR SEPARATOR --- */
@@ -116,7 +176,7 @@
 .tsp-date-col {
     text-align: right;
     padding-top: 15px;
-    padding-right: 40px;
+    padding-right: 20px;
 }
 
 .tsp-month-text {
@@ -176,19 +236,24 @@
 /* Line */
 .tsp-marker-line {
     position: absolute;
-    top: -30px;
-    bottom: -80px;
+    top: -120px;
+    bottom: -120px;
     width: 4px;
     background: #000;
     z-index: 0;
     border-radius: 4px;
-    height: calc(100% + 100px);
 }
 
-/* For last item */
+/* First item: line starts at top (no extension above) */
+.tsp-item:first-child .tsp-marker-line {
+    top: 0;
+}
+
+/* For last item: fade out instead of extending below */
 .tsp-item:last-child .tsp-marker-line {
     background: linear-gradient(to bottom, #000 40%, transparent 100%);
-    height: 100%;
+    bottom: 0;
+    top: -120px;
 }
 
 /* Dot */
@@ -197,18 +262,16 @@
     height: 20px;
     background: #fff;
     border: 5px solid #000;
-    border-radius: 50%;
+    border-radius: 2px;
     z-index: 2;
     margin-top: 26px;
     box-shadow: 0 0 0 4px #fff, 0 4px 10px rgba(0, 0, 0, 0.1), 0 0 15px rgba(79, 70, 229, 0.2);
-    /* Subtle glow */
     transform: scale(1);
 }
 
 /* Right Column: Content */
 .tsp-content-col {
-    padding-left: 10px;
-    /* Reduced to bring card closer */
+    padding-left: 20px;
     perspective: 1000px;
     position: relative;
 }
@@ -401,13 +464,13 @@
 .tsp-sep-center::before {
     content: '';
     position: absolute;
-    top: -30px;
-    bottom: -30px;
+    top: -120px;
+    bottom: -120px;
     width: 4px;
     background: #000;
     left: 50%;
     transform: translateX(-50%);
-    z-index: -1;
+    z-index: 0;
 }
 
 .tsp-year-label {
@@ -446,7 +509,7 @@
 .tsp-layout-classic .tsp-item.tsp-zigzag-even .tsp-content-col {
     grid-column: 1;
     padding-left: 0;
-    padding-right: 10px;
+    padding-right: 20px;
     order: 1;
 }
 
@@ -465,7 +528,7 @@
     text-align: left;
     order: 3;
     padding-right: 0;
-    padding-left: 40px;
+    padding-left: 20px;
 }
 
 .tsp-layout-classic .tsp-item.tsp-zigzag-even .tsp-card-header {
@@ -809,7 +872,7 @@ body.tsp-modal-open {
 
 
 /* ==========================================================================
-   FLAT LAYOUT (Requested Image Style)
+   FLAT LAYOUT — Modern Card-Based Timeline
    Scoped to .tsp-layout-flat
    ========================================================================== */
 
@@ -818,218 +881,250 @@ body.tsp-modal-open {
     padding-top: 40px;
 }
 
-/* Item Grid: Image | Spine | Text */
+/* --- Item Row: Flex with top alignment --- */
 .tsp-layout-flat .tsp-item {
-    display: grid;
-    grid-template-columns: 1fr 60px 1fr;
-    gap: 40px;
-    align-items: center;
-    /* Center vertically based on content */
-    margin-bottom: 0;
-    /* Remove gap so lines connect */
-    padding-bottom: 60px;
-}
-
-/* Column 1: Image */
-.tsp-layout-flat .tsp-col-img {
-    text-align: right;
-    /* Image aligns to spine */
-}
-
-.tsp-layout-flat .tsp-image img {
-    border-radius: 8px;
-    /* Slight radius for modern feel */
-    box-shadow: none;
-    /* Flat style */
-
-    /* UI/UX Standardization */
-    width: 100%;
-    /* FLUID: Fills the column width */
-    max-width: 100%;
-    /* Prevention */
-    height: auto;
-    /* Allow scale */
-    aspect-ratio: 16 / 9;
-    /* Enforce Rectangle Shape (Responsive) */
-    object-fit: cover;
-    /* ESSENTIAL: Prevents stretching/distortion */
-
-    display: block;
-    margin-left: auto;
-    /* Alignment */
-}
-
-/* Column 2: Spine */
-.tsp-layout-flat .tsp-col-spine {
-    position: relative;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 100%;
-    /* Ensure height covers the item */
+    align-items: flex-start;
+    padding-bottom: 60px;
+    position: relative;
 }
 
-/* Spine Line */
+/* --- Left Column: Image Card --- */
+.tsp-layout-flat .tsp-col-img {
+    flex: 1;
+    text-align: right;
+    padding-right: var(--tsp-gap);
+}
+
+.tsp-layout-flat .tsp-card-image {
+    border-radius: var(--tsp-radius);
+    overflow: hidden;
+    box-shadow: var(--tsp-shadow);
+    display: inline-block;
+    max-width: 100%;
+}
+
+.tsp-layout-flat .tsp-card-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+/* --- Spine Column: In-flow anchor for the dot --- */
+.tsp-layout-flat .tsp-col-spine {
+    flex: 0 0 2px;
+    position: relative;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Black vertical line via ::before */
 .tsp-layout-flat .tsp-col-spine::before {
     content: '';
     position: absolute;
-    top: -60px;
-    /* Connect to previous item */
-    bottom: -60px;
-    /* Connect to next item */
+    top: -120px;
+    bottom: -120px;
+    left: 50%;
+    transform: translateX(-50%);
     width: 2px;
     background-color: #000;
-    /* Black line */
-    z-index: 0;
-    height: auto;
 }
 
 .tsp-layout-flat .tsp-item:first-child .tsp-col-spine::before {
     top: 0;
 }
 
-/* Use pseudo on parent if needed for full height, but this should work with negative margins/pads */
+.tsp-layout-flat .tsp-item:last-child .tsp-col-spine::before {
+    bottom: 0;
+}
 
-/* Spine Item Marker */
+/* --- Circular Dot Marker --- */
 .tsp-layout-flat .tsp-dot {
-    width: 16px;
-    height: 16px;
-    background: #000;
-    /* Black square/dot */
-    border: 4px solid #fff;
-    box-shadow: 0 0 0 1px #000;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border: 3px solid var(--tsp-primary);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px #fff, var(--tsp-shadow-sm);
     z-index: 2;
-    margin-top: 10px;
-    border-radius: 2px;
 }
 
-
-/* Column 3: Text */
+/* --- Right Column: Text Card --- */
 .tsp-layout-flat .tsp-col-text {
+    flex: 1;
     text-align: left;
-    padding-top: 0;
+    padding-left: var(--tsp-gap);
 }
 
-/* Typography */
+.tsp-layout-flat .tsp-card-text {
+    background: #fff;
+    border-radius: var(--tsp-radius);
+    padding: 24px 28px;
+    box-shadow: var(--tsp-shadow);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.tsp-layout-flat .tsp-item:hover .tsp-card-text {
+    box-shadow: var(--tsp-shadow-md);
+    transform: translateY(-2px);
+}
+
+/* --- Date Badge (Calendar Box) --- */
 .tsp-layout-flat .tsp-flat-date {
-    color: #f43f5e;
-    /* Rose/Pink Date */
-    font-weight: 700;
-    font-size: 0.9rem;
-    margin-bottom: 5px;
+    background: #fff;
+    width: 56px;
+    height: 66px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    border-radius: var(--tsp-radius-sm);
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--tsp-border);
+    margin-bottom: 16px;
 }
 
-.tsp-layout-flat .tsp-flat-intro {
-    font-size: 0.85rem;
-    color: #94a3b8;
-    /* Light grey 'Introduced' */
-    margin-bottom: 5px;
+.tsp-layout-flat .tsp-flat-date::before {
+    content: attr(data-month);
+    display: block;
+    width: 100%;
+    background: var(--tsp-primary);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    padding: 3px 0;
+    text-align: center;
+    line-height: 1.3;
 }
 
+.tsp-layout-flat .tsp-flat-date::after {
+    content: attr(data-day);
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--tsp-text-dark);
+    padding-top: 4px;
+    line-height: 1.2;
+}
+
+/* --- Typography --- */
 .tsp-layout-flat .tsp-flat-title {
-    color: #06b6d4;
-    /* Cyan/Teal Title */
-    font-size: clamp(1.4rem, 5vw, 2.2rem);
-    font-weight: 800;
-    margin: 0 0 15px;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    color: var(--tsp-text-dark);
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    font-weight: 700;
+    margin: 0 0 10px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
 }
 
 .tsp-layout-flat .tsp-flat-desc {
-    color: #64748b;
-    font-size: 1rem;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-.tsp-layout-flat .tsp-flat-readmore {
-    color: #334155;
-    font-weight: 600;
-    text-decoration: none;
+    color: var(--tsp-text-muted);
     font-size: 0.95rem;
-    border-bottom: 2px solid transparent;
-    transition: border-color 0.2s;
+    line-height: 1.7;
 }
 
-.tsp-layout-flat .tsp-flat-readmore:hover {
-    border-bottom-color: #06b6d4;
-    color: #0f172a;
+.tsp-layout-flat .tsp-flat-desc p {
+    margin: 0 0 0.75em;
 }
 
-/* --- ZIGZAG LOGIC (Alternating Sides) --- */
-
-/* Even Rows: Text Left, Spine Center, Image Right */
-.tsp-layout-flat .tsp-item.tsp-zigzag-even {
-    grid-template-columns: 1fr 60px 1fr;
+.tsp-layout-flat .tsp-flat-desc p:last-child {
+    margin-bottom: 0;
 }
 
+/* --- ZIGZAG (Alternating Sides) --- */
+/* Even rows: text left, spine, image right */
 .tsp-layout-flat .tsp-item.tsp-zigzag-even .tsp-col-text {
-    grid-column: 1;
+    order: 0;
     text-align: right;
-    order: 1;
+    padding-left: 0;
+    padding-right: var(--tsp-gap);
 }
 
 .tsp-layout-flat .tsp-item.tsp-zigzag-even .tsp-col-spine {
-    grid-column: 2;
-    order: 2;
+    order: 1;
 }
 
 .tsp-layout-flat .tsp-item.tsp-zigzag-even .tsp-col-img {
-    grid-column: 3;
+    order: 2;
     text-align: left;
-    order: 3;
+    padding-right: 0;
+    padding-left: var(--tsp-gap);
 }
 
-/* Image alignment for even items */
-.tsp-layout-flat .tsp-item.tsp-zigzag-even .tsp-image img {
-    margin-left: 0;
-    margin-right: auto;
-}
-
-/* Adjust date placement for even items */
 .tsp-layout-flat .tsp-item.tsp-zigzag-even .tsp-flat-date {
     margin-left: auto;
 }
 
-/* Year Separator Override for Flat - FIXING SPINE CONNECTION */
+/* --- YEAR SEPARATOR FOR FLAT (Pill-Shaped) --- */
+
 .tsp-layout-flat .tsp-year-separator {
-    grid-template-columns: 1fr 60px 1fr;
-    /* Match grid center */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     margin: 0;
-    /* Remove margin to ensure connectivity */
     padding: 0 0 60px 0;
+    position: relative;
+}
+
+.tsp-layout-flat .tsp-sep-left,
+.tsp-layout-flat .tsp-sep-right {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--tsp-line-soft), transparent);
+    align-self: center;
 }
 
 .tsp-layout-flat .tsp-sep-center {
-    /* Ensure the vertical line runs through here */
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Override the default black line for Classic layout */
+/* Suppress the base classic ::before — flat uses .tsp-year-separator::before instead */
 .tsp-layout-flat .tsp-sep-center::before {
+    display: none;
+}
+
+/* Spine bridge through year separator */
+.tsp-layout-flat .tsp-year-separator::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -120px;
+    bottom: -120px;
+    transform: translateX(-50%);
     width: 2px;
     background: #000;
-    /* Black spine match */
-    top: -50px;
-    bottom: -50px;
-    z-index: -1;
+    z-index: 0;
 }
 
+/* Pill-shaped year label */
 .tsp-layout-flat .tsp-year-label {
-    width: 60px;
-    height: 40px;
-    border-radius: 4px;
-    /* Box style */
-    background: #fff;
-    border: 2px solid #000;
-    color: #000;
-    font-size: 1rem;
+    background: var(--tsp-primary);
+    color: #fff;
+    padding: 6px 22px;
+    border-radius: var(--tsp-radius-pill);
+    font-size: 0.9rem;
     font-weight: 700;
-    box-shadow: none;
-    /* Remove glow */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 4px #fff, var(--tsp-shadow);
     z-index: 5;
+    position: relative;
+    letter-spacing: 0.3px;
 }
 
 /* Mobile Responsive (Unified 768px Breakpoint) */
@@ -1105,39 +1200,89 @@ body.tsp-modal-open {
         text-align: left !important;
     }
 
-    /* Content Alignment (FLAT) */
+    /* Content Alignment (FLAT) — mobile single-sided, spine on far left */
+    .tsp-layout-flat .tsp-item {
+        flex-direction: column;
+        align-items: stretch;
+        position: relative;
+        padding-left: 50px;
+    }
+
+    .tsp-layout-flat .tsp-col-spine {
+        position: absolute !important;
+        left: 15px !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        width: 2px !important;
+        transform: translateX(-50%) !important;
+        flex: none !important;
+    }
+
+    .tsp-layout-flat .tsp-col-spine::before {
+        left: 50%;
+        transform: translateX(-50%);
+        top: -120px;
+        bottom: -120px;
+    }
+
     .tsp-layout-flat .tsp-col-img {
-        grid-column: 2 !important;
-        order: -1 !important;
-        text-align: left !important;
-        margin-bottom: 20px !important;
+        order: 1;
+        text-align: left;
+        padding-right: 0;
+        margin-bottom: 20px;
     }
 
     .tsp-layout-flat .tsp-col-text {
-        grid-column: 2 !important;
-        text-align: left !important;
+        order: 2;
+        text-align: left;
+        padding-left: 0;
     }
 
-    .tsp-layout-flat .tsp-flat-date {
-        margin-left: 0 !important;
+    /* Remove zigzag flips on mobile — everything is left-aligned */
+    .tsp-layout-flat .tsp-item.tsp-zigzag-even .tsp-col-text,
+    .tsp-layout-flat .tsp-item.tsp-zigzag-even .tsp-col-img {
+        padding-left: 0;
+        padding-right: 0;
+        text-align: left;
+    }
+
+    .tsp-layout-flat .tsp-item.tsp-zigzag-even .tsp-flat-date {
+        margin-left: 0;
+    }
+
+    .tsp-layout-flat .tsp-dot {
+        left: 15px;
+        transform: translateX(-50%);
+        top: 0;
     }
 
     .tsp-layout-flat .tsp-flat-title {
-        font-size: 1.4rem !important;
+        font-size: 1.3rem;
     }
 
-    /* Reset Zigzag for Even Items on Mobile */
-    .tsp-item.tsp-zigzag-even {
-        grid-template-columns: 60px 1fr !important;
+    .tsp-layout-flat .tsp-year-separator {
+        grid-template-columns: 30px 1fr;
     }
 
-    .tsp-item.tsp-zigzag-even .tsp-content-col,
-    .tsp-item.tsp-zigzag-even .tsp-date-col,
-    .tsp-item.tsp-zigzag-even .tsp-col-img,
-    .tsp-item.tsp-zigzag-even .tsp-col-text {
-        grid-column: 2 !important;
-        text-align: left !important;
-        order: initial !important;
+    .tsp-layout-flat .tsp-year-separator::before {
+        left: 15px;
+        top: -120px;
+        bottom: -120px;
+    }
+
+    .tsp-layout-flat .tsp-sep-left {
+        display: none;
+    }
+
+    .tsp-layout-flat .tsp-sep-center {
+        position: absolute;
+        left: 15px;
+        top: 0;
+        transform: translateX(-50%);
+    }
+
+    .tsp-layout-flat .tsp-sep-right {
+        grid-column: 2;
     }
 
     /* Typo scaling */
